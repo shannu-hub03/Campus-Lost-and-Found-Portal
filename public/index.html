@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Lost & Found Portal | Sai University</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+  <!-- =========================================================================
+       Navigation Header
+       ========================================================================= -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <div class="brand-badge">SU</div>
+        <div class="brand-text">
+          <h1>Sai University</h1>
+          <span>Lost & Found Portal</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a class="nav-link active" onclick="App.resetFilters()">Browse Listings</a>
+        <a class="nav-link" onclick="App.openReportModal('lost')">Report Lost</a>
+        <a class="nav-link" onclick="App.openReportModal('found')">Report Found</a>
+        <a class="nav-link" id="nav-user-dashboard-btn" onclick="openModal('user-dashboard-modal'); Dashboard.loadUserDashboard();">My Dashboard</a>
+        <a class="nav-link" id="nav-admin-dashboard-btn" style="display: none;" onclick="openModal('admin-dashboard-modal'); Dashboard.loadAdminDashboard();">Admin Analytics</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Notification Bell -->
+        <button class="notif-btn" id="notif-bell-btn" title="Campus Alerts" onclick="openModal('notif-modal'); Notifications.fetchNotifications();">
+          🔔
+          <span class="notif-badge" id="notif-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Guest Actions (When Logged Out) -->
+        <div id="guest-nav-actions" style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-secondary btn-sm" onclick="openModal('auth-modal'); document.getElementById('tab-login-btn').click();">
+            Sign In
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="openModal('auth-modal'); document.getElementById('tab-register-btn').click();">
+            Register
+          </button>
+        </div>
+
+        <!-- Authenticated User Menu (When Logged In) -->
+        <div id="user-nav-actions" style="display: none; align-items: center; gap: 0.6rem;">
+          <div class="user-menu-pill" onclick="openModal('user-dashboard-modal'); Dashboard.loadUserDashboard();" title="Open My Dashboard">
+            <div class="user-avatar-circle" id="nav-user-avatar">U</div>
+            <span id="nav-user-name" style="font-size: 0.85rem; font-weight: 600;">Student</span>
+            <span class="role-badge" id="nav-user-role">student</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="Auth.logout()" title="Logout">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Hero Section & Quick Stats
+       ========================================================================= -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-pill">
+        <span>🏛️ School of Computing and Data Science</span>
+      </div>
+      <h2>Campus Lost and Found Portal</h2>
+      <p>
+        Easily report missing personal belongings, discover items found across Sai University buildings, submit claims with ownership verification, and track recovery requests in real time.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-lost" onclick="App.openReportModal('lost')">
+          📢 Report Lost Item
+        </button>
+        <button class="btn btn-found" onclick="App.openReportModal('found')">
+          🤝 Report Found Item
+        </button>
+      </div>
+
+      <!-- Live Statistics Ticker -->
+      <div class="hero-stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="hero-stat-total">14</div>
+          <div class="stat-label">Total Listings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="hero-stat-lost" style="color: #fca5a5;">7</div>
+          <div class="stat-label">Active Lost</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="hero-stat-found" style="color: #86efac;">5</div>
+          <div class="stat-label">Active Found</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="hero-stat-rate" style="color: #93c5fd;">28%</div>
+          <div class="stat-label">Recovery Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Main Content Container
+       ========================================================================= -->
+  <main class="main-container">
+
+    <!-- Smart Match Feature Alert Banner -->
+    <div class="match-banner">
+      <div class="match-banner-content">
+        <span class="match-banner-icon">💡</span>
+        <div>
+          <div class="match-banner-title">Smart Match & Verification System Active</div>
+          <div class="match-banner-desc">Our intelligent algorithm cross-references newly reported items with found listings to help expedite reunions.</div>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="App.openReportModal('lost')">
+        Check Your Item
+      </button>
+    </div>
+
+    <!-- Search & Multi-Filter Card -->
+    <div class="search-filter-card">
+      <div class="search-primary-row">
+        <!-- Search Input -->
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search by item name, description, tags (e.g. MacBook, Casio, keys)...">
+        </div>
+
+        <!-- Type Segment (All, Lost, Found) -->
+        <div class="type-segment">
+          <button class="segment-btn active" data-type="">All Items</button>
+          <button class="segment-btn lost" data-type="lost">Lost Only</button>
+          <button class="segment-btn found" data-type="found">Found Only</button>
+        </div>
+      </div>
+
+      <!-- Secondary Filters Row (Building, Status, Sort) -->
+      <div class="filter-secondary-row">
+        <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Campus Building:</label>
+        <select class="filter-select" id="filter-building">
+          <option value="All">🏢 All Campus Buildings</option>
+          <option value="Aryabhata Central Library">Aryabhata Central Library</option>
+          <option value="Ramanujan Science Block">Ramanujan Science Block</option>
+          <option value="Sarojini Dining Hall">Sarojini Dining Hall</option>
+          <option value="Tagore Auditorium">Tagore Auditorium</option>
+          <option value="Newton Engineering Labs">Newton Engineering Labs</option>
+          <option value="Kalam Student Residence">Kalam Student Residence</option>
+          <option value="Sports Complex & Gym">Sports Complex & Gym</option>
+          <option value="Admin & Academic Block">Admin & Academic Block</option>
+          <option value="Campus Grounds / Parking">Campus Grounds / Parking</option>
+        </select>
+
+        <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-left: 0.5rem;">Status:</label>
+        <select class="filter-select" id="filter-status">
+          <option value="All">All Statuses</option>
+          <option value="open">Open (Unclaimed)</option>
+          <option value="claimed">Claimed (Under Review)</option>
+          <option value="resolved">Resolved (Recovered)</option>
+        </select>
+
+        <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-left: 0.5rem;">Sort:</label>
+        <select class="filter-select" id="filter-sort">
+          <option value="-createdAt">Newest Post First</option>
+          <option value="createdAt">Oldest Post First</option>
+          <option value="-date">Date Lost/Found (Recent)</option>
+          <option value="date">Date Lost/Found (Oldest)</option>
+        </select>
+
+        <button class="btn btn-secondary btn-sm" style="margin-left: auto;" onclick="App.resetFilters()">
+          Reset
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="category-pills">
+        <button class="category-pill active" data-category="All">All Categories</button>
+        <button class="category-pill" data-category="Electronics">💻 Electronics</button>
+        <button class="category-pill" data-category="ID Cards & Wallets">🪪 ID Cards & Wallets</button>
+        <button class="category-pill" data-category="Books & Stationery">📚 Books & Stationery</button>
+        <button class="category-pill" data-category="Keys">🔑 Keys</button>
+        <button class="category-pill" data-category="Bags & Backpacks">🎒 Bags & Backpacks</button>
+        <button class="category-pill" data-category="Water Bottles">🍶 Water Bottles</button>
+        <button class="category-pill" data-category="Clothing & Accessories">🧥 Clothing & Accessories</button>
+        <button class="category-pill" data-category="Sports Equipment">🏸 Sports Equipment</button>
+        <button class="category-pill" data-category="Others">📦 Others</button>
+      </div>
+    </div>
+
+    <!-- Active Results Header -->
+    <div class="items-section-header">
+      <h3>Campus Belongings</h3>
+      <span id="results-count-badge" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Loading listings...</span>
+    </div>
+
+    <!-- Items Grid Display -->
+    <div class="items-grid" id="items-grid">
+      <!-- Dynamically Rendered by JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       MODAL: Report Lost or Found Item
+       ========================================================================= -->
+  <div class="modal-backdrop" id="report-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Report an Item</h3>
+        <button class="modal-close-btn" onclick="closeModal('report-modal')">&times;</button>
+      </div>
+      <form id="report-form" enctype="multipart/form-data">
+        <div class="modal-body">
+          <!-- Item Type Selector -->
+          <div class="form-group">
+            <label class="form-label">Listing Type <span style="color: var(--lost-color);">*</span></label>
+            <div style="display: flex; gap: 1.5rem;">
+              <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.92rem;">
+                <input type="radio" name="type" value="lost" id="report-type-lost" checked>
+                <strong style="color: var(--lost-color);">I Lost an Item</strong>
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.92rem;">
+                <input type="radio" name="type" value="found" id="report-type-found">
+                <strong style="color: var(--found-color);">I Found an Item</strong>
+              </label>
+            </div>
+          </div>
+
+          <!-- Title -->
+          <div class="form-group">
+            <label class="form-label" for="report-title">Item Name / Title <span style="color: var(--lost-color);">*</span></label>
+            <input type="text" id="report-title" name="title" class="form-control" placeholder="e.g. Apple MacBook Air M2 Space Grey" required>
+          </div>
+
+          <!-- Category and Date -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="report-category">Category <span style="color: var(--lost-color);">*</span></label>
+              <select id="report-category" name="category" class="form-control" required>
+                <option value="">Select Category...</option>
+                <option value="Electronics">Electronics</option>
+                <option value="ID Cards & Wallets">ID Cards & Wallets</option>
+                <option value="Books & Stationery">Books & Stationery</option>
+                <option value="Keys">Keys</option>
+                <option value="Bags & Backpacks">Bags & Backpacks</option>
+                <option value="Water Bottles">Water Bottles</option>
+                <option value="Clothing & Accessories">Clothing & Accessories</option>
+                <option value="Sports Equipment">Sports Equipment</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="report-date">Date Lost / Found <span style="color: var(--lost-color);">*</span></label>
+              <input type="date" id="report-date" name="date" class="form-control" required>
+            </div>
+          </div>
+
+          <!-- Location (Building and Specific Room) -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="report-building">Campus Building <span style="color: var(--lost-color);">*</span></label>
+              <select id="report-building" name="building" class="form-control" required>
+                <option value="">Select Campus Building...</option>
+                <option value="Aryabhata Central Library">Aryabhata Central Library</option>
+                <option value="Ramanujan Science Block">Ramanujan Science Block</option>
+                <option value="Sarojini Dining Hall">Sarojini Dining Hall</option>
+                <option value="Tagore Auditorium">Tagore Auditorium</option>
+                <option value="Newton Engineering Labs">Newton Engineering Labs</option>
+                <option value="Kalam Student Residence">Kalam Student Residence</option>
+                <option value="Sports Complex & Gym">Sports Complex & Gym</option>
+                <option value="Admin & Academic Block">Admin & Academic Block</option>
+                <option value="Campus Grounds / Parking">Campus Grounds / Parking</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="report-specificArea">Specific Room / Area</label>
+              <input type="text" id="report-specificArea" name="specificArea" class="form-control" placeholder="e.g. 2nd Floor Reading Hall, Desk 14">
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label class="form-label" for="report-description">Description <span style="color: var(--lost-color);">*</span></label>
+            <textarea id="report-description" name="description" class="form-control" placeholder="Provide distinct characteristics, color, brand, stickers, unique scratches, or contents..." required></textarea>
+            <div class="form-help">Be detailed so that ownership claims can be verified accurately.</div>
+          </div>
+
+          <!-- Optional Image Upload -->
+          <div class="form-group">
+            <label class="form-label">Photo / Attachment (Optional)</label>
+            <input type="file" id="report-image-input" name="image" accept="image/*" class="form-control">
+            <div class="image-preview-container" id="image-preview">
+              <img id="image-preview-img" src="" alt="Item Preview">
+            </div>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="report-phone">Contact Phone</label>
+              <input type="text" id="report-phone" name="contactPhone" class="form-control" placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="report-tags">Keywords / Tags (Comma separated)</label>
+              <input type="text" id="report-tags" name="tags" class="form-control" placeholder="e.g. apple, grey, laptop">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('report-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="report-submit-btn">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: Item Detail View
+       ========================================================================= -->
+  <div class="modal-backdrop" id="item-detail-modal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3>Item Details</h3>
+        <button class="modal-close-btn" onclick="closeModal('item-detail-modal')">&times;</button>
+      </div>
+      <div class="modal-body" id="item-detail-modal-body">
+        <!-- Rendered dynamically by App.openItemDetailModal -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: Submit Claim
+       ========================================================================= -->
+  <div class="modal-backdrop" id="claim-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Submit Ownership Claim</h3>
+        <button class="modal-close-btn" onclick="closeModal('claim-modal')">&times;</button>
+      </div>
+      <form id="claim-form">
+        <input type="hidden" id="claim-item-id">
+        <div class="modal-body">
+          <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-md); padding: 0.85rem; margin-bottom: 1.25rem;">
+            <div style="font-size: 0.85rem; color: #1e3a8a;">Claiming: <strong id="claim-item-title-display">Item Name</strong></div>
+            <div style="font-size: 0.78rem; color: #475569; margin-top: 0.2rem;">Please provide verifiable details only the true owner would know.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="claim-proof">Proof of Ownership Description <span style="color: var(--lost-color);">*</span></label>
+            <textarea id="claim-proof" class="form-control" placeholder="Describe confidential identifiers: serial number, lock screen wallpaper, specific scratches, interior pocket contents, invoice details, etc." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="claim-phone">Contact Phone Number <span style="color: var(--lost-color);">*</span></label>
+            <input type="text" id="claim-phone" class="form-control" placeholder="+91 98765 43210" required>
+            <div class="form-help">The item reporter will use this number to contact you upon proof verification.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('claim-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="claim-submit-btn">Submit Ownership Claim</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: View Claims for an Item
+       ========================================================================= -->
+  <div class="modal-backdrop" id="item-claims-dialog">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3>Review Claims</h3>
+        <button class="modal-close-btn" onclick="closeModal('item-claims-dialog')">&times;</button>
+      </div>
+      <div class="modal-body" id="item-claims-dialog-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: User Dashboard
+       ========================================================================= -->
+  <div class="modal-backdrop" id="user-dashboard-modal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3>User Dashboard</h3>
+        <button class="modal-close-btn" onclick="closeModal('user-dashboard-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs-nav">
+          <button class="tab-btn active" onclick="switchDashboardTab(this, 'user-pane-items')">My Reported Items</button>
+          <button class="tab-btn" onclick="switchDashboardTab(this, 'user-pane-claims')">My Submitted Claims</button>
+        </div>
+
+        <!-- Tab 1: My Reported Items -->
+        <div class="tab-pane active" id="user-pane-items">
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Item Title</th>
+                  <th>Building</th>
+                  <th>Status</th>
+                  <th>Claims</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="user-items-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: My Claims -->
+        <div class="tab-pane" id="user-pane-claims">
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Your Proof Details</th>
+                  <th>Status</th>
+                  <th>Reviewer Note</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="user-claims-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: Admin Dashboard & Statistics
+       ========================================================================= -->
+  <div class="modal-backdrop" id="admin-dashboard-modal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3>Campus Admin Dashboard & Analytics</h3>
+        <button class="modal-close-btn" onclick="closeModal('admin-dashboard-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Admin Metrics Cards -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+          <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 0.85rem; text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--text-main);" id="admin-stat-total">0</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Total Items</div>
+          </div>
+          <div style="background-color: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md); padding: 0.85rem; text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--lost-color);" id="admin-stat-lost">0</div>
+            <div style="font-size: 0.75rem; color: var(--lost-color); text-transform: uppercase;">Active Lost</div>
+          </div>
+          <div style="background-color: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 0.85rem; text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--found-color);" id="admin-stat-found">0</div>
+            <div style="font-size: 0.75rem; color: var(--found-color); text-transform: uppercase;">Active Found</div>
+          </div>
+          <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-md); padding: 0.85rem; text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 800; color: #2563eb;" id="admin-stat-recovery-rate">0%</div>
+            <div style="font-size: 0.75rem; color: #1e3a8a; text-transform: uppercase;">Recovery Rate</div>
+          </div>
+        </div>
+
+        <!-- Additional Mini Metrics -->
+        <div style="display: flex; gap: 1.5rem; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; background: #fff; padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <div>Pending Claims: <strong id="admin-stat-pending-claims" style="color: var(--accent-gold);">0</strong></div>
+          <div>Resolved Items: <strong id="admin-stat-resolved" style="color: #059669;">0</strong></div>
+          <div>Registered Users: <strong id="admin-stat-users">0</strong></div>
+        </div>
+
+        <!-- Analytics Visual Charts (Category & Building Breakdown) -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h4>📊 Items by Category</h4>
+            <div id="chart-category-container">Loading...</div>
+          </div>
+          <div class="chart-card">
+            <h4>📍 Activity by Campus Building</h4>
+            <div id="chart-building-container">Loading...</div>
+          </div>
+        </div>
+
+        <!-- Admin Management Tabs -->
+        <div class="tabs-nav">
+          <button class="tab-btn active" onclick="switchDashboardTab(this, 'admin-pane-items')">All Listings</button>
+          <button class="tab-btn" onclick="switchDashboardTab(this, 'admin-pane-claims')">All Claims</button>
+          <button class="tab-btn" onclick="switchDashboardTab(this, 'admin-pane-users')">User Directory</button>
+        </div>
+
+        <div class="tab-pane active" id="admin-pane-items">
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Building</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-items-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="admin-pane-claims">
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Claimant</th>
+                  <th>Proof</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-claims-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="admin-pane-users">
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Student ID</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: Authentication (Login & Register)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Campus Account Access</h3>
+        <button class="modal-close-btn" onclick="closeModal('auth-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Quick Fill Demo Bar for Evaluators -->
+        <div class="demo-pill-bar">
+          <span>⚡ <strong>Evaluator Quick Login:</strong></span>
+          <div class="demo-btn-group">
+            <button type="button" class="btn btn-secondary btn-sm" id="demo-fill-student">Student (Aarav)</button>
+            <button type="button" class="btn btn-primary btn-sm" id="demo-fill-admin">Admin (Security)</button>
+          </div>
+        </div>
+
+        <div class="tabs-nav">
+          <button class="tab-btn active" id="tab-login-btn">Sign In</button>
+          <button class="tab-btn" id="tab-register-btn">Register New Account</button>
+        </div>
+
+        <!-- Login Pane -->
+        <div class="tab-pane active" id="pane-login">
+          <form id="login-form">
+            <div class="form-group">
+              <label class="form-label" for="login-email">Campus Email Address</label>
+              <input type="email" id="login-email" class="form-control" placeholder="e.g. aarav.sharma@saiuniversity.edu.in" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Sign In</button>
+          </form>
+        </div>
+
+        <!-- Register Pane -->
+        <div class="tab-pane" id="pane-register">
+          <form id="register-form">
+            <div class="form-group">
+              <label class="form-label" for="reg-name">Full Name <span style="color: var(--lost-color);">*</span></label>
+              <input type="text" id="reg-name" class="form-control" placeholder="e.g. Aarav Sharma" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Sai University Email <span style="color: var(--lost-color);">*</span></label>
+              <input type="email" id="reg-email" class="form-control" placeholder="name@saiuniversity.edu.in" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Password (Min. 6 chars) <span style="color: var(--lost-color);">*</span></label>
+              <input type="password" id="reg-password" class="form-control" placeholder="••••••••" minlength="6" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reg-student-id">Student ID</label>
+                <input type="text" id="reg-student-id" class="form-control" placeholder="e.g. 2024CS019">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-phone">Phone Number</label>
+                <input type="text" id="reg-phone" class="form-control" placeholder="+91 98765 43210">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-dept">School / Department</label>
+              <select id="reg-dept" class="form-control">
+                <option value="School of Computing and Data Science">School of Computing and Data Science</option>
+                <option value="School of Arts and Sciences">School of Arts and Sciences</option>
+                <option value="School of Law">School of Law</option>
+                <option value="Campus Safety & Security">Campus Safety & Security</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Create Student Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: Notification Center Drawer
+       ========================================================================= -->
+  <div class="modal-backdrop" id="notif-modal">
+    <div class="modal-dialog" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3>Campus Notifications</h3>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <button class="btn btn-secondary btn-sm" onclick="Notifications.markAllRead()">Mark All Read</button>
+          <button class="modal-close-btn" onclick="closeModal('notif-modal')">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding: 0;">
+        <div id="notif-items-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       Footer
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">Sai University Lost and Found Portal</div>
+        <div style="font-size: 0.8rem; margin-top: 0.2rem;">School of Computing and Data Science &bull; Web Technology and Internet Programming</div>
+      </div>
+      <div style="font-size: 0.8rem; color: var(--text-muted); text-align: right;">
+        Academic Year 2026–2027 &bull; Individual Project Submission<br>
+        Built with Semantic HTML5, CSS3, JavaScript ES6+, Node.js, Express & MongoDB
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tab switching utility
+    function switchDashboardTab(btn, paneId) {
+      const container = btn.closest('.modal-dialog');
+      container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      container.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(paneId).classList.add('active');
+    }
+  </script>
+
+  <!-- Client-side Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/notifications.js"></script>
+  <script src="/js/claims.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

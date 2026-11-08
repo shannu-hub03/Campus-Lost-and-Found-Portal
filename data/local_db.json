@@ -1,0 +1,611 @@
+{
+  "users": [
+    {
+      "_id": "6af0ce160007c906ea79ba07",
+      "name": "Sai University Security Office (Admin)",
+      "email": "admin@saiuniversity.edu.in",
+      "password": "$2b$10$/kc2aI32mEapa/TEveSxxe9zeUdBHjCdGfLM8YHOyV5mm82og5uGu",
+      "role": "admin",
+      "studentId": "STAFF-ADMIN-01",
+      "phone": "+91 98765 00001",
+      "department": "Campus Safety & Administration",
+      "avatar": "",
+      "createdAt": "2026-11-08T19:31:34.843Z",
+      "updatedAt": "2026-11-08T19:31:34.843Z"
+    },
+    {
+      "_id": "6af0ce1600e2def7598e7468",
+      "name": "Aarav Sharma",
+      "email": "aarav.sharma@saiuniversity.edu.in",
+      "password": "$2b$10$1X9vUSyvmTcyneTpNtmUZOh4PfHqZKzWc4HKPHziCwN7ctEwE.Q6m",
+      "role": "student",
+      "studentId": "2024CS019",
+      "phone": "+91 98765 43210",
+      "department": "School of Computing and Data Science",
+      "avatar": "",
+      "createdAt": "2026-11-08T19:31:34.898Z",
+      "updatedAt": "2026-11-08T19:31:34.898Z"
+    },
+    {
+      "_id": "6af0ce16000077c4f329c0ce",
+      "name": "Priya Patel",
+      "email": "priya.patel@saiuniversity.edu.in",
+      "password": "$2b$10$oCnS.e3uX8Sf0fk/4YXTL.5dlix41AOurx.w/u2SLgJ0E0SoxCNqS",
+      "role": "student",
+      "studentId": "2024CS045",
+      "phone": "+91 98765 43211",
+      "department": "School of Computing and Data Science",
+      "avatar": "",
+      "createdAt": "2026-11-08T19:31:34.952Z",
+      "updatedAt": "2026-11-08T19:31:34.952Z"
+    },
+    {
+      "_id": "6af0ce1700b3319ee0c9b8f8",
+      "name": "Rohit Kumar",
+      "email": "rohit.kumar@saiuniversity.edu.in",
+      "password": "$2b$10$xxm1EHG7Ui0fiorYmZy8ReIS/x6sjIQ6WmKOQOgGdze703H.RSCZi",
+      "role": "student",
+      "studentId": "2024CS082",
+      "phone": "+91 98765 43212",
+      "department": "School of Arts and Sciences",
+      "avatar": "",
+      "createdAt": "2026-11-08T19:31:35.005Z",
+      "updatedAt": "2026-11-08T19:31:35.005Z"
+    },
+    {
+      "_id": "6af0cfb5000dfb821f8d1d2c",
+      "name": "Aditi Rao",
+      "email": "test.student.1794166709361@saiuniversity.edu.in",
+      "password": "$2b$10$GLRqu1FbXdBmZHWX5MuQ2O7nMzpfE7Klf9N9osRI10jYJ8Jm4AZHO",
+      "role": "student",
+      "studentId": "2024CS999",
+      "phone": "+91 99887 76655",
+      "department": "School of Computing and Data Science",
+      "avatar": "",
+      "createdAt": "2026-11-08T19:38:29.430Z",
+      "updatedAt": "2026-11-08T19:38:29.430Z"
+    },
+    {
+      "_id": "6af0cfec00d23f9dc02a2598",
+      "name": "Aditi Rao",
+      "email": "test.student.1794166764582@saiuniversity.edu.in",
+      "password": "$2b$10$7mkbOgm/17ZVeEeo5gJpmev0ddrxbNfAYs4z9QFqHz3Ij1z76oDnS",
+      "role": "student",
+      "studentId": "2024CS999",
+      "phone": "+91 99887 76655",
+      "department": "School of Computing and Data Science",
+      "avatar": "",
+      "createdAt": "2026-11-08T19:39:24.649Z",
+      "updatedAt": "2026-11-08T19:39:24.649Z"
+    }
+  ],
+  "items": [
+    {
+      "_id": "6af0cfec004bf633e6489188",
+      "title": "Logitech MX Master 3S Wireless Mouse",
+      "type": "found",
+      "category": "Electronics",
+      "description": "Found grey ergonomic mouse near printer in Newton Engineering Labs.",
+      "location": {
+        "building": "Newton Engineering Labs",
+        "specificArea": "Room 201 Printer Table"
+      },
+      "date": "2026-11-08T19:39:24.764Z",
+      "imageUrl": "",
+      "status": "resolved",
+      "postedBy": "6af0cfec00d23f9dc02a2598",
+      "contactPhone": "+91 99887 76655",
+      "contactEmail": "test.student.1794166764582@saiuniversity.edu.in",
+      "claimCount": 1,
+      "tags": [],
+      "createdAt": "2026-11-08T19:39:24.769Z",
+      "updatedAt": "2026-11-08T19:39:24.793Z"
+    },
+    {
+      "_id": "6af0cfb50000256ee037b1c7",
+      "title": "Logitech MX Master 3S Wireless Mouse",
+      "type": "found",
+      "category": "Electronics",
+      "description": "Found grey ergonomic mouse near printer in Newton Engineering Labs.",
+      "location": {
+        "building": "Newton Engineering Labs",
+        "specificArea": "Room 201 Printer Table"
+      },
+      "date": "2026-11-08T19:38:29.548Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0cfb5000dfb821f8d1d2c",
+      "contactPhone": "+91 99887 76655",
+      "contactEmail": "test.student.1794166709361@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [],
+      "createdAt": "2026-11-08T19:38:29.552Z",
+      "updatedAt": "2026-11-08T19:38:29.552Z"
+    },
+    {
+      "_id": "6af0ce17002fa23b3cc38d48",
+      "title": "Boat Rockerz 255 Pro+ Bluetooth Neckband (Teal Green)",
+      "type": "found",
+      "category": "Electronics",
+      "description": "Teal colored magnetic in-ear wireless neckband earphones. Left on rehearsal table behind the main stage.",
+      "location": {
+        "building": "Tagore Auditorium",
+        "specificArea": "Backstage Green Room Table"
+      },
+      "date": "2026-11-01T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "resolved",
+      "postedBy": "6af0ce16000077c4f329c0ce",
+      "contactPhone": "+91 98765 00001",
+      "contactEmail": "admin@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "earphones",
+        "boat",
+        "bluetooth",
+        "audio"
+      ],
+      "createdAt": "2026-11-08T19:31:35.026Z",
+      "updatedAt": "2026-11-08T19:31:35.026Z"
+    },
+    {
+      "_id": "6af0ce17007e72ed745e2cf8",
+      "title": "Blue Denim Jacket with Sherpa Collar (Size M)",
+      "type": "lost",
+      "category": "Clothing & Accessories",
+      "description": "Levi’s medium blue denim trucker jacket with white sherpa fleece lining. Left on chair back during lunch hour.",
+      "location": {
+        "building": "Sarojini Dining Hall",
+        "specificArea": "Mezzanine Balcony Seating"
+      },
+      "date": "2026-11-05T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce1600e2def7598e7468",
+      "contactPhone": "+91 98765 43212",
+      "contactEmail": "rohit.kumar@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "jacket",
+        "denim",
+        "clothing",
+        "levis"
+      ],
+      "createdAt": "2026-11-08T19:31:35.025Z",
+      "updatedAt": "2026-11-08T19:31:35.025Z"
+    },
+    {
+      "_id": "6af0ce1700b06ed2683c6c48",
+      "title": "Parker Sonnet Fountain Pen in Silver Presentation Box",
+      "type": "found",
+      "category": "Books & Stationery",
+      "description": "Stainless steel fountain pen with gold trim in branded Parker gift box. Left on the podium table after morning seminar.",
+      "location": {
+        "building": "Ramanujan Science Block",
+        "specificArea": "Lecture Hall 1 (Ground Floor)"
+      },
+      "date": "2026-11-06T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce160007c906ea79ba07",
+      "contactPhone": "+91 98765 43211",
+      "contactEmail": "priya.patel@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "pen",
+        "stationery",
+        "parker",
+        "fountain pen"
+      ],
+      "createdAt": "2026-11-08T19:31:35.024Z",
+      "updatedAt": "2026-11-08T19:31:35.024Z"
+    },
+    {
+      "_id": "6af0ce17000f3aaaa270a048",
+      "title": "Tan Leather Bellroy Bifold Wallet",
+      "type": "lost",
+      "category": "ID Cards & Wallets",
+      "description": "Caramel brown slim leather wallet containing Metro pass, debit card, and driver’s license. Reward offered for safe return!",
+      "location": {
+        "building": "Campus Grounds / Parking",
+        "specificArea": "Bicycle parking shed near Main Gate"
+      },
+      "date": "2026-11-03T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce1700b3319ee0c9b8f8",
+      "contactPhone": "+91 98765 43210",
+      "contactEmail": "aarav.sharma@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "wallet",
+        "money",
+        "cards",
+        "leather"
+      ],
+      "createdAt": "2026-11-08T19:31:35.023Z",
+      "updatedAt": "2026-11-08T19:31:35.023Z"
+    },
+    {
+      "_id": "6af0ce17000e79df0dbe021a",
+      "title": "Yonex Carbonex 8000 Plus Badminton Racket",
+      "type": "found",
+      "category": "Sports Equipment",
+      "description": "Red and silver badminton racket in black zippered Yonex half-cover. Forgotten on the spectator bench.",
+      "location": {
+        "building": "Sports Complex & Gym",
+        "specificArea": "Indoor Court 2"
+      },
+      "date": "2026-11-04T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce16000077c4f329c0ce",
+      "contactPhone": "+91 98765 00001",
+      "contactEmail": "admin@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "badminton",
+        "racket",
+        "yonex",
+        "sports"
+      ],
+      "createdAt": "2026-11-08T19:31:35.021Z",
+      "updatedAt": "2026-11-08T19:31:35.021Z"
+    },
+    {
+      "_id": "6af0ce17000cf762e4530e34",
+      "title": "Prescription Glasses with Matte Black Ray-Ban Case",
+      "type": "lost",
+      "category": "Clothing & Accessories",
+      "description": "Rectangular rimless prescription spectacles inside a hard Ray-Ban case with red cleaning microfiber cloth.",
+      "location": {
+        "building": "Aryabhata Central Library",
+        "specificArea": "1st Floor Periodicals Section"
+      },
+      "date": "2026-11-07T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce1600e2def7598e7468",
+      "contactPhone": "+91 98765 43212",
+      "contactEmail": "rohit.kumar@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "glasses",
+        "spectacles",
+        "ray ban",
+        "reading"
+      ],
+      "createdAt": "2026-11-08T19:31:35.019Z",
+      "updatedAt": "2026-11-08T19:31:35.019Z"
+    },
+    {
+      "_id": "6af0ce170055c808309f4598",
+      "title": "Titan Chronograph Leather Strap Wristwatch",
+      "type": "found",
+      "category": "Clothing & Accessories",
+      "description": "Silver-dial Titan chronograph with dark brown genuine leather strap. Found placed beside the reception seating.",
+      "location": {
+        "building": "Admin & Academic Block",
+        "specificArea": "Visitor Lobby Reception Sofa"
+      },
+      "date": "2026-11-02T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce160007c906ea79ba07",
+      "contactPhone": "+91 98765 00001",
+      "contactEmail": "admin@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "watch",
+        "titan",
+        "leather",
+        "accessories"
+      ],
+      "createdAt": "2026-11-08T19:31:35.018Z",
+      "updatedAt": "2026-11-08T19:31:35.018Z"
+    },
+    {
+      "_id": "6af0ce170021396ec4b7da78",
+      "title": "Black North Face Surge Backpack with Engineering Notes",
+      "type": "lost",
+      "category": "Bags & Backpacks",
+      "description": "Black North Face backpack containing spiral notebooks for Web Technology and Data Structures, plus an orange pencil pouch.",
+      "location": {
+        "building": "Newton Engineering Labs",
+        "specificArea": "IoT & Robotics Lab, Locker Area"
+      },
+      "date": "2026-11-05T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce1700b3319ee0c9b8f8",
+      "contactPhone": "+91 98765 43211",
+      "contactEmail": "priya.patel@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "bag",
+        "backpack",
+        "north face",
+        "notebooks"
+      ],
+      "createdAt": "2026-11-08T19:31:35.017Z",
+      "updatedAt": "2026-11-08T19:31:35.017Z"
+    },
+    {
+      "_id": "6af0ce1700c3c0e82dfc9f68",
+      "title": "Set of 3 Dormitory Keys with Brass Keychain",
+      "type": "found",
+      "category": "Keys",
+      "description": "Cluster of 3 Godrej keys attached to a brass Sai University emblem keychain. Handed over to the campus security desk.",
+      "location": {
+        "building": "Kalam Student Residence",
+        "specificArea": "Block B, 2nd Floor Staircase"
+      },
+      "date": "2026-11-06T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce16000077c4f329c0ce",
+      "contactPhone": "+91 98765 00001",
+      "contactEmail": "admin@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "keys",
+        "dorm",
+        "hostel",
+        "brass"
+      ],
+      "createdAt": "2026-11-08T19:31:35.015Z",
+      "updatedAt": "2026-11-08T19:31:35.015Z"
+    },
+    {
+      "_id": "6af0ce17000c0ac0c5c2140f",
+      "title": "Hydro Flask 32oz Insulated Water Bottle - Forest Green",
+      "type": "lost",
+      "category": "Water Bottles",
+      "description": "Matte green metallic bottle with flex cap and boot. Features a small dent on the bottom rim and National Geographic sticker.",
+      "location": {
+        "building": "Sports Complex & Gym",
+        "specificArea": "Bleachers next to Basketball Court"
+      },
+      "date": "2026-11-03T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce1600e2def7598e7468",
+      "contactPhone": "+91 98765 43210",
+      "contactEmail": "aarav.sharma@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "water bottle",
+        "hydro flask",
+        "green",
+        "gym"
+      ],
+      "createdAt": "2026-11-08T19:31:35.014Z",
+      "updatedAt": "2026-11-08T19:31:35.014Z"
+    },
+    {
+      "_id": "6af0ce1700e5ed00b1c85db8",
+      "title": "Casio FX-991CW ClassWiz Scientific Calculator",
+      "type": "found",
+      "category": "Electronics",
+      "description": "Black scientific calculator found on lab bench following Numerical Methods lab exam. Has a tiny piece of blue tape on the battery cover.",
+      "location": {
+        "building": "Ramanujan Science Block",
+        "specificArea": "Computing Lab 302, Bench 4"
+      },
+      "date": "2026-11-04T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "resolved",
+      "postedBy": "6af0ce160007c906ea79ba07",
+      "contactPhone": "+91 98765 00001",
+      "contactEmail": "admin@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "calculator",
+        "casio",
+        "exam",
+        "scientific"
+      ],
+      "createdAt": "2026-11-08T19:31:35.013Z",
+      "updatedAt": "2026-11-08T19:31:35.013Z"
+    },
+    {
+      "_id": "6af0ce17004b50a5197a4078",
+      "title": "Sai University RFID Student ID Card & Lanyard",
+      "type": "lost",
+      "category": "ID Cards & Wallets",
+      "description": "Lost student smart card with blue Sai University ribbon lanyard. Student name: Rohit Kumar, ID: 2024CS082. Crucial for hostel turnstile access.",
+      "location": {
+        "building": "Sarojini Dining Hall",
+        "specificArea": "Table 6 near juice counter"
+      },
+      "date": "2026-11-05T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce1700b3319ee0c9b8f8",
+      "contactPhone": "+91 98765 43212",
+      "contactEmail": "rohit.kumar@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "id card",
+        "lanyard",
+        "student id",
+        "rfid"
+      ],
+      "createdAt": "2026-11-08T19:31:35.010Z",
+      "updatedAt": "2026-11-08T19:31:35.010Z"
+    },
+    {
+      "_id": "6af0ce17000adff84c980c1e",
+      "title": "Sony WH-1000XM5 Noise Cancelling Headphones",
+      "type": "found",
+      "category": "Electronics",
+      "description": "Found black over-ear Sony headphones in their original zip-up carrying case. Left on a cushioned seat after the guest speaker lecture.",
+      "location": {
+        "building": "Tagore Auditorium",
+        "specificArea": "Row H, Seat 12"
+      },
+      "date": "2026-11-07T19:31:32.260Z",
+      "imageUrl": "",
+      "status": "claimed",
+      "postedBy": "6af0ce16000077c4f329c0ce",
+      "contactPhone": "+91 98765 43211",
+      "contactEmail": "priya.patel@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "sony",
+        "headphones",
+        "audio",
+        "black"
+      ],
+      "createdAt": "2026-11-08T19:31:35.009Z",
+      "updatedAt": "2026-11-08T19:31:35.009Z"
+    },
+    {
+      "_id": "6af0ce1700edf19f7c771678",
+      "title": "Apple MacBook Air M2 - Midnight Blue",
+      "type": "lost",
+      "category": "Electronics",
+      "description": "Lost during evening study session. Has a GitHub Octocat sticker on the lid and a faint scratch near the headphone jack. Inside a grey felt sleeve.",
+      "location": {
+        "building": "Aryabhata Central Library",
+        "specificArea": "2nd Floor Quiet Study Zone, Cubicle 14"
+      },
+      "date": "2026-11-06T19:31:32.259Z",
+      "imageUrl": "",
+      "status": "open",
+      "postedBy": "6af0ce1600e2def7598e7468",
+      "contactPhone": "+91 98765 43210",
+      "contactEmail": "aarav.sharma@saiuniversity.edu.in",
+      "claimCount": 0,
+      "tags": [
+        "laptop",
+        "macbook",
+        "apple",
+        "electronics",
+        "github sticker"
+      ],
+      "createdAt": "2026-11-08T19:31:35.008Z",
+      "updatedAt": "2026-11-08T19:31:35.008Z"
+    }
+  ],
+  "claims": [
+    {
+      "_id": "6af0cfec0069f741de86b108",
+      "item": "6af0cfec004bf633e6489188",
+      "claimant": "6af0ce160007c906ea79ba07",
+      "proofDetails": "The underside has a tiny circular sticker with initials AR and S/N ending in 4492.",
+      "contactPhone": "+91 98765 00001",
+      "contactEmail": "admin@saiuniversity.edu.in",
+      "status": "approved",
+      "reviewNote": "Serial number verified against box receipt.",
+      "createdAt": "2026-11-08T19:39:24.781Z",
+      "updatedAt": "2026-11-08T19:39:24.792Z",
+      "reviewedBy": "6af0cfec00d23f9dc02a2598",
+      "reviewedAt": "2026-11-08T19:39:24.790Z"
+    },
+    {
+      "_id": "6af0ce1700d101c29f78c348",
+      "item": "6af0ce1700c3c0e82dfc9f68",
+      "claimant": "6af0ce1600e2def7598e7468",
+      "proofDetails": "I lost keys with a red plastic tag in Block A.",
+      "contactPhone": "+91 98765 43210",
+      "contactEmail": "aarav.sharma@saiuniversity.edu.in",
+      "status": "pending",
+      "reviewNote": "",
+      "createdAt": "2026-11-08T19:31:35.035Z",
+      "updatedAt": "2026-11-08T19:31:35.035Z"
+    },
+    {
+      "_id": "6af0ce17000ba40b9f2ef5b8",
+      "item": "6af0ce1700e5ed00b1c85db8",
+      "claimant": "6af0ce16000077c4f329c0ce",
+      "proofDetails": "Inside the sliding hard cover there is a sticker of Python logo and my roll number 2024CS045.",
+      "contactPhone": "+91 98765 43211",
+      "contactEmail": "priya.patel@saiuniversity.edu.in",
+      "status": "pending",
+      "reviewNote": "",
+      "createdAt": "2026-11-08T19:31:35.031Z",
+      "updatedAt": "2026-11-08T19:31:35.031Z"
+    },
+    {
+      "_id": "6af0ce170000ea26308e31e9",
+      "item": "6af0ce17000adff84c980c1e",
+      "claimant": "6af0ce1700b3319ee0c9b8f8",
+      "proofDetails": "The headphone case has a subtle blue zipper puller, and my name is encoded in the Bluetooth device history as \"Rohits-XM5\".",
+      "contactPhone": "+91 98765 43212",
+      "contactEmail": "rohit.kumar@saiuniversity.edu.in",
+      "status": "pending",
+      "reviewNote": "",
+      "createdAt": "2026-11-08T19:31:35.028Z",
+      "updatedAt": "2026-11-08T19:31:35.028Z"
+    }
+  ],
+  "notifications": [
+    {
+      "_id": "6af0cfec000641f078084adf",
+      "recipient": "6af0ce160007c906ea79ba07",
+      "title": "Claim Approved! 🎉",
+      "message": "Your claim for \"Logitech MX Master 3S Wireless Mouse\" was approved by Aditi Rao. You can contact them directly to arrange pickup.",
+      "type": "claim_status",
+      "relatedItem": "6af0cfec004bf633e6489188",
+      "isRead": false,
+      "createdAt": "2026-11-08T19:39:24.794Z",
+      "updatedAt": "2026-11-08T19:39:24.794Z"
+    },
+    {
+      "_id": "6af0cfec008ed7bcd5b75858",
+      "recipient": "6af0cfec00d23f9dc02a2598",
+      "title": "New Ownership Claim Received",
+      "message": "Sai University Security Office (Admin) submitted a claim for \"Logitech MX Master 3S Wireless Mouse\". Please review their proof in your dashboard.",
+      "type": "claim_received",
+      "relatedItem": "6af0cfec004bf633e6489188",
+      "isRead": false,
+      "createdAt": "2026-11-08T19:39:24.783Z",
+      "updatedAt": "2026-11-08T19:39:24.783Z"
+    },
+    {
+      "_id": "6af0ce1700da4e5205b0d628",
+      "recipient": "6af0ce1600e2def7598e7468",
+      "title": "Potential Match Alert 🔔",
+      "message": "A student found an electronic item in Aryabhata Library that may match your reported lost MacBook sleeve.",
+      "type": "match_alert",
+      "relatedItem": "6af0ce1700edf19f7c771678",
+      "isRead": false,
+      "createdAt": "2026-11-08T19:31:35.037Z",
+      "updatedAt": "2026-11-08T19:31:35.037Z"
+    },
+    {
+      "_id": "6af0ce17000a9b89cf3d757f",
+      "recipient": "6af0ce1600e2def7598e7468",
+      "title": "Claim Update: Not Approved",
+      "message": "Your claim for \"Set of 3 Dormitory Keys with Brass Keychain\" was not approved. Note: Different key shape and tag.",
+      "type": "claim_status",
+      "relatedItem": "6af0ce1700c3c0e82dfc9f68",
+      "isRead": false,
+      "createdAt": "2026-11-08T19:31:35.036Z",
+      "updatedAt": "2026-11-08T19:31:35.036Z"
+    },
+    {
+      "_id": "6af0ce1700ab619043c00288",
+      "recipient": "6af0ce16000077c4f329c0ce",
+      "title": "Claim Approved! 🎉",
+      "message": "Your claim for \"Casio FX-991CW ClassWiz Scientific Calculator\" was verified and approved by Campus Security.",
+      "type": "claim_status",
+      "relatedItem": "6af0ce1700e5ed00b1c85db8",
+      "isRead": false,
+      "createdAt": "2026-11-08T19:31:35.033Z",
+      "updatedAt": "2026-11-08T19:31:35.033Z"
+    },
+    {
+      "_id": "6af0ce1700046225f073aa75",
+      "recipient": "6af0ce16000077c4f329c0ce",
+      "title": "New Claim Received",
+      "message": "Rohit Kumar submitted a claim for \"Sony WH-1000XM5 Noise Cancelling Headphones\". Review their proof details.",
+      "type": "claim_received",
+      "relatedItem": "6af0ce17000adff84c980c1e",
+      "isRead": false,
+      "createdAt": "2026-11-08T19:31:35.029Z",
+      "updatedAt": "2026-11-08T19:31:35.029Z"
+    }
+  ]
+}
