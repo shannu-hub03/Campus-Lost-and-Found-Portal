@@ -116,9 +116,43 @@
       "avatar": "",
       "createdAt": "2026-11-08T20:20:16.721Z",
       "updatedAt": "2026-11-08T20:20:16.721Z"
+    },
+    {
+      "_id": "6af0db1900d9b6dca0441c88",
+      "name": "Aditi Rao",
+      "email": "test.student.1794169625092@saiuniversity.edu.in",
+      "password": "$2b$10$5pIBqPaompx6Kw6RSS0cB.Oa1RTmu7HMQ6sXED5ggRIq/wzvb02BW",
+      "role": "student",
+      "studentId": "2024CS999",
+      "phone": "+91 99887 76655",
+      "department": "School of Computing and Data Science",
+      "avatar": "",
+      "createdAt": "2026-11-08T20:27:05.165Z",
+      "updatedAt": "2026-11-08T20:27:05.165Z"
     }
   ],
   "items": [
+    {
+      "_id": "6af0db19006f70e098062758",
+      "title": "Logitech MX Master 3S Wireless Mouse",
+      "type": "found",
+      "category": "Electronics",
+      "description": "Found grey ergonomic mouse near printer in Newton Engineering Labs.",
+      "location": {
+        "building": "Newton Engineering Labs",
+        "specificArea": "Room 201 Printer Table"
+      },
+      "date": "2026-11-08T20:27:05.288Z",
+      "imageUrl": "",
+      "status": "resolved",
+      "postedBy": "6af0db1900d9b6dca0441c88",
+      "contactPhone": "+91 99887 76655",
+      "contactEmail": "test.student.1794169625092@saiuniversity.edu.in",
+      "claimCount": 1,
+      "tags": [],
+      "createdAt": "2026-11-08T20:27:05.293Z",
+      "updatedAt": "2026-11-08T20:27:05.320Z"
+    },
     {
       "_id": "6af0d9800009a42f4b63f59a",
       "title": "Logitech MX Master 3S Wireless Mouse",
@@ -571,6 +605,20 @@
   ],
   "claims": [
     {
+      "_id": "6af0db1900b7cb5fbc21e8b8",
+      "item": "6af0db19006f70e098062758",
+      "claimant": "6af0ce160007c906ea79ba07",
+      "proofDetails": "The underside has a tiny circular sticker with initials AR and S/N ending in 4492.",
+      "contactPhone": "+91 98765 00001",
+      "contactEmail": "admin@saiuniversity.edu.in",
+      "status": "approved",
+      "reviewNote": "Serial number verified against box receipt.",
+      "createdAt": "2026-11-08T20:27:05.305Z",
+      "updatedAt": "2026-11-08T20:27:05.319Z",
+      "reviewedBy": "6af0db1900d9b6dca0441c88",
+      "reviewedAt": "2026-11-08T20:27:05.318Z"
+    },
+    {
       "_id": "6af0d9800005110a53925261",
       "item": "6af0d9800009a42f4b63f59a",
       "claimant": "6af0ce160007c906ea79ba07",
@@ -650,6 +698,28 @@
     }
   ],
   "notifications": [
+    {
+      "_id": "6af0db1900037abd3702be1c",
+      "recipient": "6af0ce160007c906ea79ba07",
+      "title": "Claim Approved! 🎉",
+      "message": "Your claim for \"Logitech MX Master 3S Wireless Mouse\" was approved by Aditi Rao. You can contact them directly to arrange pickup.",
+      "type": "claim_status",
+      "relatedItem": "6af0db19006f70e098062758",
+      "isRead": false,
+      "createdAt": "2026-11-08T20:27:05.321Z",
+      "updatedAt": "2026-11-08T20:27:05.321Z"
+    },
+    {
+      "_id": "6af0db19000378501e29742e",
+      "recipient": "6af0db1900d9b6dca0441c88",
+      "title": "New Ownership Claim Received",
+      "message": "Sai University Security Office (Admin) submitted a claim for \"Logitech MX Master 3S Wireless Mouse\". Please review their proof in your dashboard.",
+      "type": "claim_received",
+      "relatedItem": "6af0db19006f70e098062758",
+      "isRead": false,
+      "createdAt": "2026-11-08T20:27:05.311Z",
+      "updatedAt": "2026-11-08T20:27:05.311Z"
+    },
     {
       "_id": "6af0d98000009bf5c63e7611",
       "recipient": "6af0ce160007c906ea79ba07",

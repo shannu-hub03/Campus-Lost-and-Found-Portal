@@ -14,6 +14,7 @@ const App = {
   searchDebounceTimer: null,
 
   init() {
+    this.initTheme();
     this.bindEvents();
     this.updateAuthUI();
     this.loadHeroStats();
@@ -25,6 +26,35 @@ const App = {
       this.loadHeroStats();
       this.loadItems();
     });
+  },
+
+  initTheme() {
+    const toggleBtn = document.getElementById('theme-toggle-btn');
+    const icon = document.getElementById('theme-icon');
+
+    const updateIcon = (theme) => {
+      if (icon) {
+        icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      }
+      if (toggleBtn) {
+        toggleBtn.title = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+      }
+    };
+
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    updateIcon(currentTheme);
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
+
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateIcon(newTheme);
+        showToast(`${newTheme === 'dark' ? '🌙 Dark Mode' : '☀️ Light Mode'} enabled`, 'info');
+      });
+    }
   },
 
   updateAuthUI() {
