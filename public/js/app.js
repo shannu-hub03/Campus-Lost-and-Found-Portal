@@ -336,12 +336,21 @@ const App = {
     if (user) {
       const phoneInput = document.getElementById('report-phone');
       if (phoneInput && user.phone) phoneInput.value = user.phone;
+      const emailInput = document.getElementById('report-email');
+      if (emailInput && user.email) emailInput.value = user.email;
     }
 
     // Set today as default date
     const dateInput = document.getElementById('report-date');
     if (dateInput) {
       dateInput.value = new Date().toISOString().split('T')[0];
+    }
+
+    // Reset alert box
+    const alertBox = document.getElementById('report-modal-alert');
+    if (alertBox) {
+      alertBox.style.display = 'none';
+      alertBox.textContent = '';
     }
 
     openModal('report-modal');
@@ -351,6 +360,35 @@ const App = {
     e.preventDefault();
     const form = document.getElementById('report-form');
     const submitBtn = document.getElementById('report-submit-btn');
+    const modalBody = form.querySelector('.modal-body');
+    const alertBox = document.getElementById('report-modal-alert');
+
+    if (alertBox) {
+      alertBox.style.display = 'none';
+      alertBox.textContent = '';
+    }
+
+    // Check required inputs
+    const requiredInputs = form.querySelectorAll('[required]');
+    let firstInvalid = null;
+    for (const input of requiredInputs) {
+      if (!input.value || !input.value.trim()) {
+        firstInvalid = input;
+        break;
+      }
+    }
+
+    if (firstInvalid) {
+      if (alertBox) {
+        alertBox.textContent = '⚠️ Please fill out all required fields marked with * (e.g. Title, Category, Date, Building, Description).';
+        alertBox.style.display = 'flex';
+      }
+      if (modalBody) {
+        modalBody.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      firstInvalid.focus();
+      return;
+    }
 
     const formData = new FormData(form);
 
@@ -371,6 +409,14 @@ const App = {
       this.loadHeroStats();
       this.loadItems();
     } catch (err) {
+      // Smoothly scroll up to the top so user immediately sees the error and can fill contact/remaining details
+      if (alertBox) {
+        alertBox.textContent = `⚠️ Problem submitting report: ${err.message}`;
+        alertBox.style.display = 'flex';
+      }
+      if (modalBody) {
+        modalBody.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       showToast(err.message, 'error');
     } finally {
       submitBtn.disabled = false;
@@ -500,12 +546,30 @@ const App = {
 // Global Modal Helpers
 function openModal(modalId) {
   const el = document.getElementById(modalId);
-  if (el) el.classList.add('active');
+  if (el) {
+    el.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Lock background body scroll
+    const modalBody = el.querySelector('.modal-body');
+    if (modalBody) {
+      modalBody.scrollTop = 0; // Always start at top
+    }
+    const alertBox = el.querySelector('.modal-alert');
+    if (alertBox) {
+      alertBox.style.display = 'none';
+      alertBox.textContent = '';
+    }
+  }
 }
 
 function closeModal(modalId) {
   const el = document.getElementById(modalId);
-  if (el) el.classList.remove('active');
+  if (el) {
+    el.classList.remove('active');
+    const anyActive = document.querySelector('.modal-backdrop.active');
+    if (!anyActive) {
+      document.body.style.overflow = ''; // Restore body scroll
+    }
+  }
 }
 
 // Close modal when clicking backdrop

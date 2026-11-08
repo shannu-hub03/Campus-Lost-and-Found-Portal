@@ -117,6 +117,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (loginForm) {
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const alertBox = document.getElementById('auth-modal-alert');
+      const modalBody = document.querySelector('#auth-modal .modal-body');
+      if (alertBox) alertBox.style.display = 'none';
+
       const email = document.getElementById('login-email').value.trim();
       const password = document.getElementById('login-password').value;
       const submitBtn = loginForm.querySelector('button[type="submit"]');
@@ -128,7 +132,11 @@ document.addEventListener('DOMContentLoaded', () => {
         closeModal('auth-modal');
         loginForm.reset();
       } catch (err) {
-        // Toast handled in Auth.login
+        if (alertBox) {
+          alertBox.textContent = `⚠️ Login failed: ${err.message}`;
+          alertBox.style.display = 'flex';
+        }
+        if (modalBody) modalBody.scrollTo({ top: 0, behavior: 'smooth' });
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Sign In';
@@ -141,6 +149,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (registerForm) {
     registerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const alertBox = document.getElementById('auth-modal-alert');
+      const modalBody = document.querySelector('#auth-modal .modal-body');
+      if (alertBox) alertBox.style.display = 'none';
+
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim();
       const password = document.getElementById('reg-password').value;
@@ -156,7 +168,11 @@ document.addEventListener('DOMContentLoaded', () => {
         closeModal('auth-modal');
         registerForm.reset();
       } catch (err) {
-        // Handled in Auth.register
+        if (alertBox) {
+          alertBox.textContent = `⚠️ Registration error: ${err.message}`;
+          alertBox.style.display = 'flex';
+        }
+        if (modalBody) modalBody.scrollTo({ top: 0, behavior: 'smooth' });
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Create Student Account';

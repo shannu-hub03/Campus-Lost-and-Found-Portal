@@ -795,13 +795,14 @@ a:hover {
   backdrop-filter: blur(4px);
   z-index: 1000;
   display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.5rem 1rem;
 }
 .modal-backdrop.active {
   display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Prevents top clipping bug when content overflows */
 }
 
 .modal-dialog {
@@ -813,13 +814,25 @@ a:hover {
   overflow: hidden;
   position: relative;
   animation: modalFadeIn 0.25s ease-out;
-  max-height: 90vh;
+  max-height: calc(100vh - 3rem);
+  margin: auto; /* Centers vertically when short, scrolls naturally when tall */
   display: flex;
   flex-direction: column;
 }
 
 .modal-dialog.modal-lg {
   max-width: 950px;
+}
+
+/* Ensure forms inside modals flex properly so body scrolls */
+.modal-dialog > form,
+.modal-dialog form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  height: 100%;
 }
 
 @keyframes modalFadeIn {
@@ -834,6 +847,7 @@ a:hover {
   justify-content: space-between;
   align-items: center;
   background-color: #ffffff;
+  flex-shrink: 0;
 }
 
 .modal-header h3 {
@@ -861,7 +875,25 @@ a:hover {
 .modal-body {
   padding: 1.5rem;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   flex: 1;
+  min-height: 0;
+  scroll-behavior: smooth;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+.modal-body::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+.modal-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 .modal-footer {
@@ -871,6 +903,39 @@ a:hover {
   justify-content: flex-end;
   gap: 0.75rem;
   background-color: var(--bg-main);
+  flex-shrink: 0;
+}
+
+/* In-Modal Alerts */
+.modal-alert {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  animation: alertSlideDown 0.2s ease-out;
+}
+.modal-alert.error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+.modal-alert.success {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+.modal-alert.info {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+@keyframes alertSlideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Form Controls */

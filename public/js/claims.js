@@ -26,12 +26,27 @@ const Claims = {
 
   async submitClaim(e) {
     e.preventDefault();
+    const form = document.getElementById('claim-form');
+    const modalBody = form ? form.querySelector('.modal-body') : null;
+    const alertBox = document.getElementById('claim-modal-alert');
+    if (alertBox) {
+      alertBox.style.display = 'none';
+      alertBox.textContent = '';
+    }
+
     const itemId = document.getElementById('claim-item-id').value;
     const proofDetails = document.getElementById('claim-proof').value.trim();
     const contactPhone = document.getElementById('claim-phone').value.trim();
     const submitBtn = document.getElementById('claim-submit-btn');
 
     if (!proofDetails || !contactPhone) {
+      if (alertBox) {
+        alertBox.textContent = '⚠️ Please provide both proof details and contact phone number.';
+        alertBox.style.display = 'flex';
+      }
+      if (modalBody) {
+        modalBody.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       showToast('Please provide proof details and phone number.', 'error');
       return;
     }
@@ -58,6 +73,13 @@ const Claims = {
         Dashboard.loadUserDashboard();
       }
     } catch (err) {
+      if (alertBox) {
+        alertBox.textContent = `⚠️ Problem submitting claim: ${err.message}`;
+        alertBox.style.display = 'flex';
+      }
+      if (modalBody) {
+        modalBody.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       showToast(err.message, 'error');
     } finally {
       submitBtn.disabled = false;

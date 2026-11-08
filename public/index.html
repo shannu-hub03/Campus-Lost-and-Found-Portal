@@ -219,6 +219,9 @@
       </div>
       <form id="report-form" enctype="multipart/form-data">
         <div class="modal-body">
+          <!-- In-modal error/notification banner -->
+          <div id="report-modal-alert" class="modal-alert error" style="display: none;"></div>
+
           <!-- Item Type Selector -->
           <div class="form-group">
             <label class="form-label">Listing Type <span style="color: var(--lost-color);">*</span></label>
@@ -302,15 +305,25 @@
             </div>
           </div>
 
-          <!-- Contact Details -->
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="report-phone">Contact Phone</label>
-              <input type="text" id="report-phone" name="contactPhone" class="form-control" placeholder="+91 98765 43210">
+          <!-- Contact & Identification Details Section -->
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.4rem;">
+              <span>📞</span> Contact & Remaining Details
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="report-phone">Contact Phone</label>
+                <input type="text" id="report-phone" name="contactPhone" class="form-control" placeholder="+91 98765 43210">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="report-email">Contact Email</label>
+                <input type="email" id="report-email" name="contactEmail" class="form-control" placeholder="name@saiuniversity.edu.in">
+              </div>
             </div>
             <div class="form-group">
               <label class="form-label" for="report-tags">Keywords / Tags (Comma separated)</label>
               <input type="text" id="report-tags" name="tags" class="form-control" placeholder="e.g. apple, grey, laptop">
+              <div class="form-help">Add keywords to help our smart match detector find matching listings.</div>
             </div>
           </div>
         </div>
@@ -349,6 +362,7 @@
       <form id="claim-form">
         <input type="hidden" id="claim-item-id">
         <div class="modal-body">
+          <div id="claim-modal-alert" class="modal-alert error" style="display: none;"></div>
           <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-md); padding: 0.85rem; margin-bottom: 1.25rem;">
             <div style="font-size: 0.85rem; color: #1e3a8a;">Claiming: <strong id="claim-item-title-display">Item Name</strong></div>
             <div style="font-size: 0.78rem; color: #475569; margin-top: 0.2rem;">Please provide verifiable details only the true owner would know.</div>
@@ -575,6 +589,8 @@
         <button class="modal-close-btn" onclick="closeModal('auth-modal')">&times;</button>
       </div>
       <div class="modal-body">
+        <div id="auth-modal-alert" class="modal-alert error" style="display: none;"></div>
+
         <!-- Quick Fill Demo Bar for Evaluators -->
         <div class="demo-pill-bar">
           <span>⚡ <strong>Evaluator Quick Login:</strong></span>
