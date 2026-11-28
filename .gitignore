@@ -4,3 +4,8 @@ node_modules/
 *.log
 public/uploads/*
 !public/uploads/.gitkeep
+
+# Exclude non-webtech project files
+cds208_competency_platform/
+launch_cds208_platform.bat
+

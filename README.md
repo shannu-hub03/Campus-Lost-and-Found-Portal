@@ -153,8 +153,8 @@ npm -v
 ### 2. Installation
 Clone the repository and install all required dependencies:
 ```bash
-git clone <your-repository-url>
-cd "WEB TECH PROJECT"
+git clone https://github.com/shannu-hub03/Campus-Lost-and-Found-Portal.git
+cd Campus-Lost-and-Found-Portal
 npm install
 ```
 
