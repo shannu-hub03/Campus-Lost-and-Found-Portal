@@ -1,0 +1,41 @@
+// ==============================================================================
+// CDS208 Final Project - Power BI DAX Measures & Calculations
+// Project #3: AI-Powered Competency Gap & Personalized Learning Platform
+// ==============================================================================
+
+// 1. Total Enrolled Students
+TotalStudents = DISTINCTCOUNT(cohort_metrics[StudentID])
+
+// 2. Average Overall Competency Gap
+AverageCompetencyGap = AVERAGE(cohort_metrics[CompetencyGap])
+
+// 3. Average Assessment / Quiz Score
+AverageQuizScore = AVERAGE(cohort_metrics[QuizScorePct])
+
+// 4. Critical Gap Count (Gaps >= 2 points)
+CriticalGapCount = 
+CALCULATE(
+    COUNTROWS(cohort_metrics),
+    cohort_metrics[CompetencyGap] >= 2
+)
+
+// 5. Overall Platform Readiness Percentage
+PlatformReadinessPct = 
+VAR TotalCurrent = SUM(cohort_metrics[CurrentProficiency])
+VAR TotalTarget = SUM(cohort_metrics[TargetProficiency])
+RETURN
+DIVIDE(TotalCurrent, TotalTarget, 0) * 100
+
+// 6. Total Learning Hours Invested
+TotalStudyHours = SUM(cohort_metrics[HoursInvested])
+
+// 7. Mastery Rate (% of competencies with Gap = 0)
+MasteryRatePct = 
+VAR MasteredCount = CALCULATE(COUNTROWS(cohort_metrics), cohort_metrics[Status] = "Mastered")
+VAR TotalCount = COUNTROWS(cohort_metrics)
+RETURN
+DIVIDE(MasteredCount, TotalCount, 0) * 100
+
+// 8. Learning Velocity (Points gained per hour invested)
+LearningVelocity = 
+DIVIDE(SUM(cohort_metrics[CurrentProficiency]), SUM(cohort_metrics[HoursInvested]), 0)

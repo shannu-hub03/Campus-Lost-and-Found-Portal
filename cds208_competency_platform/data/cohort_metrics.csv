@@ -1,0 +1,26 @@
+LogID,StudentID,StudentName,TargetRole,SkillDomain,SkillName,CurrentProficiency,TargetProficiency,CompetencyGap,QuizScorePct,HoursInvested,Status,AssessmentDate
+1,SU-CDS-191,Tanvi Deshmukh,Agentic AI & Prompt Systems Architect,AI Safety & Eval,Agentic Swarms & Tool Calling,3,5,2,44.5,19.4,Critical Gap,2026-10-23 13:51:08
+2,SU-CDS-485,Kavya Menon,Cybersecurity & Ethical Hacking Specialist,Network Defense,Python for Security Scripting,3,4,1,57.3,3.5,In Progress,2026-11-09 08:51:08
+3,SU-CDS-730,Siddharth Das,Cloud & DevOps Engineer,Site Reliability,Infrastructure as Code,3,3,0,98.5,22.2,Mastered,2026-11-03 18:51:08
+4,SU-CDS-971,Manish Pandey,Agentic AI & Prompt Systems Architect,Autonomous Swarms,Python AI SDKs (Gemini/OpenAI),1,5,4,35.0,25.0,Critical Gap,2026-11-20 12:51:08
+5,SU-CDS-396,Rhea Sengupta,Full-Stack Web Developer,Databases & Security,Authentication & RBAC,2,4,2,38.2,15.3,Critical Gap,2026-11-02 19:51:08
+6,SU-CDS-589,Sneha Kulkarni,Data Analyst & BI Specialist,Visual Storytelling,Statistical Analysis,3,3,0,80.2,3.8,Mastered,2026-11-13 18:51:08
+7,SU-CDS-900,Pooja Hegde,Cybersecurity & Ethical Hacking Specialist,Application Security,Network Security & TCP/IP,5,5,0,99.9,22.8,Mastered,2026-10-23 06:51:08
+8,SU-CDS-320,Arjun Rao,AI / Machine Learning Engineer,Modern GenAI & LLMs,Deep Learning (PyTorch),2,4,2,37.1,12.8,Critical Gap,2026-10-28 05:51:08
+9,SU-CDS-460,Diya Patel,Full-Stack Web Developer,Backend Engineering,JavaScript & TypeScript,3,4,1,76.2,23.4,In Progress,2026-11-12 17:51:08
+10,SU-CDS-286,Nikhil Chopra,Mobile App Developer (Flutter & Android),Mobile DevOps,Dart Programming,4,5,1,80.1,12.8,In Progress,2026-11-02 13:51:08
+11,SU-CDS-211,Priya Nair,Cybersecurity & Ethical Hacking Specialist,Network Defense,Cryptography & Authentication,3,4,1,65.7,15.7,In Progress,2026-11-16 08:51:08
+12,SU-CDS-410,Ananya Iyer,Cloud & DevOps Engineer,Site Reliability,Infrastructure as Code,2,3,1,66.3,23.9,In Progress,2026-10-29 02:51:08
+13,SU-CDS-971,Manish Pandey,Data Analyst & BI Specialist,Visual Storytelling,Git for Analytics,1,3,2,35.0,3.3,Critical Gap,2026-11-17 09:51:08
+14,SU-CDS-971,Manish Pandey,Cybersecurity & Ethical Hacking Specialist,Network Defense,Network Security & TCP/IP,5,5,0,99.2,16.0,Mastered,2026-11-20 05:51:08
+15,SU-CDS-396,Rhea Sengupta,Agentic AI & Prompt Systems Architect,AI Safety & Eval,Python AI SDKs (Gemini/OpenAI),5,5,0,97.3,4.7,Mastered,2026-11-05 14:51:08
+16,SU-CDS-286,Nikhil Chopra,Cloud & DevOps Engineer,CI/CD & Cloud,Git Collaboration,1,4,3,35.0,6.3,Critical Gap,2026-10-23 22:51:08
+17,SU-CDS-264,Aarav Sharma,Full-Stack Web Developer,Frontend UI/UX,JavaScript & TypeScript,2,4,2,35.0,6.1,Critical Gap,2026-11-18 19:51:08
+18,SU-CDS-847,Varun Bhat,Agentic AI & Prompt Systems Architect,Retrieval Systems,Evaluation & Guardrails,2,4,2,58.2,22.2,Critical Gap,2026-11-03 08:51:08
+19,SU-CDS-410,Ananya Iyer,Full-Stack Web Developer,DevOps & Deployment,Authentication & RBAC,3,4,1,70.2,7.2,In Progress,2026-10-25 00:51:08
+20,SU-CDS-671,Meera Nambiar,Cloud & DevOps Engineer,Site Reliability,CI/CD with GitHub Actions,3,4,1,59.9,24.7,In Progress,2026-11-15 02:51:08
+21,SU-CDS-246,Vikram Reddy,Mobile App Developer (Flutter & Android),API & Storage,Git & Release Automation,1,4,3,35.0,20.4,Critical Gap,2026-10-24 07:51:08
+22,SU-CDS-671,Meera Nambiar,Cybersecurity & Ethical Hacking Specialist,Network Defense,Incident Response & SIEM,3,3,0,70.5,26.8,Mastered,2026-11-03 21:51:08
+23,SU-CDS-900,Pooja Hegde,Mobile App Developer (Flutter & Android),State Management,Local Database Persistence,4,4,0,95.2,13.2,Mastered,2026-11-08 00:51:08
+24,SU-CDS-246,Vikram Reddy,Agentic AI & Prompt Systems Architect,Autonomous Swarms,Git Collaboration,3,4,1,75.3,7.2,In Progress,2026-11-13 20:51:08
+25,SU-CDS-735,Ishaan Roy,AI / Machine Learning Engineer,Core Programming,Python & Numerical Computing,1,5,4,35.0,9.0,Critical Gap,2026-11-07 08:51:08
