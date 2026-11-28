@@ -17,8 +17,7 @@
 <br>
 
 **Submitted by:**  
-**Student Name:** [Your Full Name Here]  
-**Roll Number / Student ID:** [Your Student ID / Roll Number Here]  
+**Student Name:** KOTHA SHANMUKHA VENKATA SAI    
 **Department:** School of Computing and Data Science  
 **Institution:** Sai University, Chennai, Tamil Nadu, India  
 
@@ -35,8 +34,7 @@ I hereby declare that this project report entitled **"Campus Lost and Found Port
 All source code, database architectures, REST API designs, and user interface components have been developed and tested by me. Any external libraries, open-source utilities, and AI assistance utilized during the development and documentation process have been explicitly acknowledged and disclosed in Section 13 of this report in compliance with the academic integrity policy of Sai University.
 
 <br>
-
-**Student Signature:** ___________________________  
+  
 **Date:** 30 November 2026  
 
 ---
