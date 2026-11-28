@@ -17,25 +17,48 @@
 <br>
 
 **Submitted by:**  
-**Student Name:** KOTHA SHANMUKHA VENKATA SAI    
+**Student Name:** KOTHA SHANMUKHA VENKATA SAI  
+**Roll Number:** 250200418  
+**Section / Group:** Section 4  
 **Department:** School of Computing and Data Science  
 **Institution:** Sai University, Chennai, Tamil Nadu, India  
 
 **Submitted to:**  
-**Faculty / Instructor:** Course Instructor, Web Technology and Internet Programming  
-**Evaluation Date:** November 2026  
+**Faculty Name:** Prof. Rupam Sah  
+**Department:** School of Computing and Data Science  
+**Course:** Web Technology and Internet Programming  
+**Evaluation Date:** 30 November 2026  
 
 ---
 
-## Student Declaration
+## Certificate
 
-I hereby declare that this project report entitled **"Campus Lost and Found Portal"** submitted in partial fulfillment of the requirements for the evaluation of **Web Technology and Internet Programming** (B.Tech Computer Science, Academic Year 2026–2027) at Sai University, is an authentic record of my own individual work.
-
-All source code, database architectures, REST API designs, and user interface components have been developed and tested by me. Any external libraries, open-source utilities, and AI assistance utilized during the development and documentation process have been explicitly acknowledged and disclosed in Section 13 of this report in compliance with the academic integrity policy of Sai University.
+This is to certify that the project report entitled **"Campus Lost and Found Portal"** has been prepared and submitted by **Kotha Shanmukha Venkata Sai** (Roll Number: **250200418**, **Section 4**) of B.Tech Third Semester as part of the Full Stack Development (Web Technology and Internet Programming) course. The work presented in this report is based on the project carried out by the student under my guidance.
 
 <br>
-  
+
+**Faculty Signature:** ___________________________  
+**Name:** Prof. Rupam Sah  
 **Date:** 30 November 2026  
+
+---
+
+## Declaration
+
+I hereby declare that the project entitled **"Campus Lost and Found Portal"** is my own individual work, completed as part of the Full Stack Development course. The information and sources used in preparing this report have been acknowledged appropriately. I understand that copying another group's work or presenting work that is not my own is not permitted.
+
+<br>
+
+**Student Signature:** ___________________________  
+**Name:** Kotha Shanmukha Venkata Sai  
+**Roll Number:** 250200418 | **Section:** Section 4  
+**Date:** 30 November 2026  
+
+---
+
+## Acknowledgement
+
+I express my sincere gratitude to course faculty **Prof. Rupam Sah**, the School of Computing and Data Science, and Sai University for their guidance, encouragement, and support during the development of this project. I also thank my classmates and peers who offered constructive suggestions and feedback.  
 
 ---
 
